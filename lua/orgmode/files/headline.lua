@@ -208,6 +208,9 @@ end
 ---@param tag string
 ---@return boolean
 function Headline:has_tag(tag)
+  if self:get_priority() == tag then
+    return true
+  end
   for _, tag_item in ipairs(self:get_tags()) do
     if tag_item == tag then
       return true
